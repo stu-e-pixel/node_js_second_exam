@@ -5,9 +5,9 @@ const UserAuthValidation = require('../../validate/userSchema')
 const AuthController = require('../../controller/Apis/AuthController')
 const upload = require('../../utils/multer')
 const AuthMiddleware = require("../../middleware/AuthMiddleware")
-const imageVeryfy  = require('../../middleware/ImageMiddleware')
 
-router.post("/signup",imageVeryfy,Validation.validate(UserAuthValidation.signup),AuthController.signup)
+
+router.post("/signup",upload.single('image'),Validation.validate(UserAuthValidation.signup),AuthController.signup)
 router.post("/verify",AuthController.verify)
 router.post("/login",Validation.validate(UserAuthValidation.login),AuthController.login)
 router.get("/dashboard",AuthMiddleware.verifyToken,AuthController.dashboard)

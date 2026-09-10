@@ -6,7 +6,7 @@ const cors = require('cors')
 const cookeiParser = require('cookie-parser')
 const session = require('express-session')
 const path = require('path')
-const CheckLogin = require('./src/middleware/CheckLogin')
+
 
 
 
@@ -26,7 +26,6 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use(cookeiParser())
-app.use(CheckLogin)
 app.use(session({
     secret:'keyboardcat',
     resave:false,
@@ -37,9 +36,6 @@ app.use(session({
     
 
 }))
-
-const authejsrouter = require('./src/router/apis/authejsrouter')
-app.use(authejsrouter)
 
 app.get("/api/test", (req, res) => {
   res.json({
@@ -54,8 +50,6 @@ app.use("/api",productRouter)
 const authRouter = require('./src/router/apis/authRouter')
 app.use("/api",authRouter)
 
-const adimRouter = require('./src/router/apis/adminRoute')
-app.use("/api/admin",adimRouter)
 
 const router = require('./src/router/homeRouter')
 app.use(router)
