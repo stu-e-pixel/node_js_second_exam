@@ -25,7 +25,12 @@ const UserSchema = new Schema(
       required: [true, "Password is required"],
       trim: true,
     },
-    profileimage: {
+    role:{
+        type:String,
+        enum:["admin","user"],
+        default:"user"
+    },
+    image: {
       type: String,
       default:"hello.jpg",
     },

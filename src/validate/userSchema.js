@@ -11,7 +11,7 @@ class UserSchemaValidation{
             "string.required":"Email is required",
             "any.required":"Email is required"
         }),
-        phone:joi.string().trim().required().pattern(/^[6-9]\d[9]$/).messages({
+        phone:joi.string().trim().required().pattern(/^[6-9]\d{9}$/).messages({
             "string.pattern.case":"place inter a valid 10 digit number",
             "string.required":"Phone number is required",
             "any.required":"Phone nimber is required"

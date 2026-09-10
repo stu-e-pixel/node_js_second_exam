@@ -8,7 +8,7 @@ class AuthMiddleware{
         try {
             const token = req.headers.authorization;
         if(!token || !token.startsWith("Bearer ")){
-            return res.status(statuscode.NOT_FOUND).json({
+            return res.status(401).json({
                 success:false,
                 message:"no token provided"
             })
@@ -18,7 +18,7 @@ class AuthMiddleware{
         const decoded = jwt.verify(cleanToken,process.env.JWT_SECRET_KEY)
         const user = await User.findById(decoded.id)
         if(!user){
-            return res.status(statuscode.NOT_FOUND).json({
+            return res.status(401).json({
                 success:false,
                 message:"user not found"
             }) 
@@ -28,10 +28,11 @@ class AuthMiddleware{
             id:user._id,
             name:user.name,
             email:user.email,
+            role:user.role
         }
         next()
         } catch (error) {
-            return res.status(statuscode.SERVER_ERROR).json({
+            return res.status(401).json({
                 success:false,
                 message:"Invalid or expired token"
             })

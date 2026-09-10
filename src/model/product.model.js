@@ -14,13 +14,12 @@ const ProductSchema = new  Schema({
         trim:true
     },
     price:{
-        type:String,
+        type:Number,
         required:[true,"Price is required"],
-        trim:true
     },
     image:{
         type:String,
-        default:"hello.jpg"
+        
     },
     public_id:{
         type:String,

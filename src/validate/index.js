@@ -7,14 +7,13 @@ class Validation{
                 abortEarly:false,
                 stripUnknown:true
             })
-
+ 
             console.log(error);
 
             if(error){
                 return res.status(statuscode.NOT_FOUND).json((err)=>{
                     field:err.path.join(".");
-                    message:err.message
-
+                    message:err.message;
                 })
             }
 
